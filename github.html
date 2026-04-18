@@ -1,0 +1,169 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub — Portfolio</title>
+  <meta name="description" content="Portfolio of Deksan Osman, computer engineering student at an engineering school in Djibouti." />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+      <a class="navbar-brand font-mono" href="index.html">
+        <span class="text-accent"></span>DOA<span class="text-accent"></span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto gap-1">
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="skills.html">Skills</a></li>
+          <li class="nav-item"><a class="nav-link" href="project.html">Projects</a></li>
+          <li class="nav-item"><a class="nav-link" href="github.html">GitHub</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- GITHUB SECTION -->
+  <section id="github" class="section-padding" style="padding-top: 140px;">
+    <div class="container">
+      <div class="text-center mb-5">
+        <div class="section-tag mb-3">API Integration</div>
+        <h2 class="section-title">My <span class="text-gradient">GitHub profile.</span></h2>
+        <p class="text-muted">Live data fetched from the GitHub API</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-6">
+          <div class="github-card">
+
+            <!-- Loading -->
+            <div id="githubLoading" class="github-loading text-center">
+              <div class="spinner-border text-primary mb-3" role="status"></div>
+              <p class="text-muted">Loading profile...</p>
+            </div>
+
+            <!-- Error -->
+            <div id="githubError" class="github-error text-center d-none">
+              <i class="bi bi-exclamation-triangle fs-1 text-warning mb-3 d-block"></i>
+              <p class="text-muted">Unable to load GitHub profile.</p>
+            </div>
+
+            <!-- Content -->
+            <div id="githubContent" class="d-none">
+              <div class="d-flex align-items-center gap-3 mb-4">
+                <img id="ghAvatar" src="" alt="Avatar" class="gh-avatar" />
+                <div>
+                  <div id="ghName" class="gh-name"></div>
+                  <div id="ghLogin" class="gh-login"></div>
+                  <div id="ghBio" class="gh-bio mt-1"></div>
+                </div>
+              </div>
+
+              <div class="row g-3 mb-4">
+                <div class="col-4">
+                  <div class="gh-stat text-center">
+                    <div id="ghRepos" class="gh-stat-num">—</div>
+                    <div class="gh-stat-label">Repos</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="gh-stat text-center">
+                    <div id="ghFollowers" class="gh-stat-num">—</div>
+                    <div class="gh-stat-label">Followers</div>
+                  </div>
+                </div>
+                <div class="col-4">
+                  <div class="gh-stat text-center">
+                    <div id="ghFollowing" class="gh-stat-num">—</div>
+                    <div class="gh-stat-label">Following</div>
+                  </div>
+                </div>
+              </div>
+
+              <hr style="border-color: var(--border);" />
+
+              <div class="d-flex align-items-center justify-content-between mt-3">
+                <span class="text-muted small">
+                  <i class="bi bi-geo-alt me-1"></i>
+                  <span id="ghLocation"></span>
+                </span>
+
+                <a id="ghLink" href="#" target="_blank" class="btn btn-primary btn-hero btn-sm">
+                  <i class="bi bi-github me-2"></i>View profile
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer py-5">
+    <div class="container text-center">
+      <p class="font-mono text-muted mb-2">
+        <span class="text-accent">&lt;</span>Deksan Osman<span class="text-accent"> /&gt;</span>
+      </p>
+      <p class="text-muted small">&copy; 2026 — Built with passion in Djibouti.</p>
+
+      <div class="d-flex justify-content-center gap-3 mt-3">
+        <a href="https://github.com/douaosman786-ui" target="_blank" class="footer-link"><i class="bi bi-github"></i></a>
+        <a href="https://www.linkedin.com/in/deksan-osman-795a73344" target="_blank" class="footer-link"><i class="bi bi-linkedin"></i></a>
+        <a href="mailto:douaosman786@gmail.com" class="footer-link"><i class="bi bi-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CHATBOT -->
+  <button class="chatbot-toggle" id="chatbotToggle">
+    <i class="bi bi-chat-dots-fill" id="chatIcon"></i>
+    <i class="bi bi-x-lg d-none" id="closeIcon"></i>
+  </button>
+
+  <div class="chatbot-window d-none" id="chatbotWindow">
+    <div class="chatbot-header">
+      <div class="d-flex align-items-center gap-2">
+        <div class="chatbot-avatar">D</div>
+        <div>
+          <div class="chatbot-name">Deksan Bot</div>
+          <div class="chatbot-status">Online</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="chatbot-messages" id="chatMessages">
+      <div class="chat-msg bot">
+        <div class="chat-bubble">Hello! I'm Deksan's bot. How can I help you?</div>
+      </div>
+
+      <div class="chat-quick-replies" id="quickReplies">
+        <button class="quick-reply" onclick="sendQuickReply(this)">What are your skills?</button>
+        <button class="quick-reply" onclick="sendQuickReply(this)">Tell me about your projects</button>
+        <button class="quick-reply" onclick="sendQuickReply(this)">How to contact you?</button>
+        <button class="quick-reply" onclick="sendQuickReply(this)">Are you available?</button>
+      </div>
+    </div>
+
+    <div class="chatbot-input-area">
+      <input type="text" id="chatInput" placeholder="Type a message..." class="chatbot-input" />
+      <button class="chatbot-send" onclick="sendMessage()"><i class="bi bi-send-fill"></i></button>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
